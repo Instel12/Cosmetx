@@ -5,9 +5,10 @@ namespace Cosmetx.Patches
     [HarmonyPatch(typeof(VRRig), "IsItemAllowed")]
     internal class NetworkingPatch
     {
-        static bool Prefix()
+        static bool Prefix(bool __result)
         {
-            return true;
+            __result = true;
+            return false;
         }
     }
 }

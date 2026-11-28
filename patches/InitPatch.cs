@@ -1,9 +1,7 @@
 ﻿using GorillaNetworking;
-using System.Reflection;
 using GorillaNetworking.Store;
 using HarmonyLib;
-using static GorillaNetworking.CosmeticsController;
-using System.Collections.Generic;
+
 
 namespace Cosmetx.Patches
 {
@@ -26,20 +24,19 @@ namespace Cosmetx.Patches
             CosmeticsController.instance.unlockedArms.Clear();
             CosmeticsController.instance.unlockedTagFX.Clear();
             CosmeticsController.instance.unlockedThrowables.Clear();
+            CosmeticsController.instance.unlockedHoverboards.Clear();
             #endregion
-
-            MethodInfo UnlockItem = typeof(CosmeticsController).GetMethod("UnlockItem", BindingFlags.Instance | BindingFlags.NonPublic);
 
             foreach (CosmeticsController.CosmeticItem cosmeticItem in CosmeticsController.instance.allCosmetics)
             {
                 try
                 {
-                    UnlockItem.Invoke(CosmeticsController.instance, new object[] { cosmeticItem.itemName, false });
+                    CosmeticsController.instance.UnlockItem(cosmeticItem.itemName, false);
                 }
                 catch { }
             }
 
-            CosmeticsController.instance.OnCosmeticsUpdated.Invoke();
+            CosmeticsController.instance.OnCosmeticsUpdated();
         }
     }
 }
